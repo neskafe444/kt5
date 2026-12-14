@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(#87ceeb 0 60%, #6b6b6b 60%, #4a4a4a 100%);
+  }
+
+  .sun {
+    width: 80px;
+    height: 80px;
+    background: #ffd700;
+    border-radius: 50%;
+    position: absolute;
+    top: 40px;
+    right: 80px;
+    box-shadow: 0 0 40px 10px #ffe97a;
+  }
+
+  .road {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 40vh;
+    background: #4a4a4a;
+    border-top: 4px solid #777;
+  }
+  .road::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    height: 6px;
+    background: repeating-linear-gradient(to right, #fff 0 40px, transparent 40px 80px);
+  }
+
+  .tree {
+    position: absolute;
+    bottom: 40vh;
+    left: 200px;
+    width: 20px;
+    height: 60px;
+    background: #6b4226;
+  }
+  .tree::before {
+    content: "";
+    position: absolute;
+    top: -50px;
+    left: -30px;
+    width: 80px;
+    height: 80px;
+    background: #2e8b57;
+    border-radius: 50%;
+  }
+  .tree.t2 { left: 320px; }
+  .tree.t3 { left: 700px; }
+
+  .car {
+    width: 200px;
+    height: 50px;
+    position: absolute;
+    bottom: 20vh;
+    left: -220px;
+    background: #e33;
+    border-radius: 10px 25px 8px 8px;
+    animation: drive 3s ease-out forwards;
+  }
+  .car::before {
+    content: "";
+    position: absolute;
+    top: -35px;
+    left: 35px;
+    width: 110px;
+    height: 40px;
+    background: #c22;
+    border-radius: 25px 25px 0 0;
+  }
+  .car::after {
+    content: "";
+    position: absolute;
+    bottom: -18px;
+    left: 20px;
+    width: 36px;
+    height: 36px;
+    background: #111;
+    border: 6px solid #999;
+    border-radius: 50%;
+    box-sizing: border-box;
+    box-shadow: 128px 0 0 -6px #111, 128px 0 0 0 #999;
+  }
+
+  @keyframes drive {
+    from { left: -220px; }
+    to   { left: calc(100% - 250px); }
+  }
+</style>
+</head>
+<body>
+  <div class="sun"></div>
+  <div class="tree"></div>
+  <div class="tree t2"></div>
+  <div class="tree t3"></div>
+  <div class="road"></div>
+  <div class="car"></div>
+</body>
+</html>
